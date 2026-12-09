@@ -172,6 +172,16 @@
   .tier-legend .chip.red { background:#FFEFEC; color:#C8102E; }
   /* ★ 即将过期积分页分区 */
   .exp-group .empty { font-size:12px; color:#b6bbc4; text-align:center; padding:22px 0; }
+  /* ★ 外层汇总卡：3个月内将过期积分总数 */
+  .sum-hero { margin:12px 16px 0; border-radius:14px; padding:16px 18px 14px; color:#fff;
+    background:linear-gradient(135deg,#1a3a6b 0%,#2563b0 100%); position:relative; overflow:hidden; }
+  .sum-hero .bg { position:absolute; right:-26px; top:-26px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.1); }
+  .sum-hero .k { font-size:12px; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:6px; }
+  .sum-hero .k .roll { font-size:10px; background:rgba(255,255,255,.18); border-radius:9px; padding:2px 8px; font-weight:600; }
+  .sum-hero .v { font-size:34px; font-weight:800; margin-top:8px; line-height:1; }
+  .sum-hero .v small { font-size:13px; font-weight:500; margin-left:3px; }
+  .sum-hero .s { margin-top:10px; font-size:11px; line-height:1.8; color:#CFE0F5; background:rgba(255,255,255,.12); border-radius:8px; padding:7px 10px; }
+  .sum-hero .s b { color:#FFD9A0; }
   .exp-row { display:flex; align-items:center; padding:12px 16px; border-bottom:1px solid #f6f6f8; }
   .exp-row:last-child { border-bottom:none; }
   .exp-row .info { flex:1; min-width:0; }
@@ -197,7 +207,7 @@
 <body>
 
 <div class="page-title">会员积分 · 滚动过期设计原型</div>
-<div class="page-sub"><b>规则说明：</b>① 会员中心首页显示<b>2027-12-31过期5分</b>（最近一次过期积分和日期）；② 2026年及以前获取的积分统一为 <b>2027-12-31 23:59:59</b> 过期；③ 自 <b>2027年1月1日</b>起产生的积分按获取日起12个月滚动有效；④ 即将过期积分页展示「<b>本月将过期积分</b>」与「<b>1年内将过期积分</b>」两个分区，本月无过期则显示 0 分、记录为空，其中 <b>3天内将过期</b> 的积分红色重点标识。</div>
+<div class="page-sub"><b>规则说明：</b>① 会员中心首页显示<b>2027-12-31过期5分</b>（最近一次过期积分和日期）；② 2026年及以前获取的积分统一为 <b>2027-12-31 23:59:59</b> 过期；③ 自 <b>2027年1月1日</b>起产生的积分按获取日起12个月滚动有效；④ 即将过期积分页外层展示「<b>3个月内将过期积分</b>」总数（滚动计算），明细按<b>获取时间倒序</b>展示即将过期的积分奖励；其中 <b>3天内将过期</b> 的积分红色重点标识。</div>
 
 <div class="frames">
 
@@ -354,29 +364,26 @@
 
   <!-- ══════════ 屏3：即将过期积分 ══════════ -->
   <div class="frame-wrap">
-    <div class="frame-label"><span class="no">屏 3</span><span class="t">即将过期积分 · 本月过期 + 1年内过期</span>
-      <div class="d">两个分区：本月将过期积分（无则0分空状态）、1年内将过期积分逐笔明细；3天内将过期红色重点标识</div>
+    <div class="frame-label"><span class="no">屏 3</span><span class="t">即将过期积分 · 外层总数 + 明细倒序</span>
+      <div class="d">外层展示「3个月内将过期积分」总数（滚动计算），明细按获取时间倒序展示即将过期的积分奖励</div>
     </div>
     <div class="phone"><div class="screen">
       <div class="statusbar"><span>15:54</span><span class="icons">▮▮▮ ⌾ ▐</span></div>
       <div class="nav"><span class="back">‹</span><span class="title">即将过期积分</span><div class="capsule"><span class="dot">•••</span><span class="sep"></span><span class="dot">◉</span></div></div>
 
-      <!-- 即将过期积分：本月将过期积分 + 1年内将过期积分 -->
-      <!-- 区1：本月将过期积分（示例当月无过期 → 0分空状态） -->
-      <div class="exp-group safe">
-        <div class="gh">
-          <span class="date">本月将过期积分</span>
-          <span class="days">2026年12月</span>
-          <span class="sum">共 0 分</span>
-        </div>
-        <div class="empty">— 本月暂无将过期积分 —</div>
+      <!-- 外层：3个月内将过期积分总数（滚动） -->
+      <div class="sum-hero">
+        <div class="bg"></div>
+        <div class="k">3个月内将过期积分<span class="roll">滚动计算</span></div>
+        <div class="v">5<small>分</small></div>
+        <div class="s">滚动过期：2026年前获取的积分统一 2027-12-31 23:59:59 过期，2027年起每笔按获取日 +12个月滚动；<b>3天内将过期</b>的积分红色重点标识</div>
       </div>
 
-      <!-- 区2：1年内将过期积分 -->
-      <div class="exp-group safe">
+      <!-- 明细：即将过期积分奖励 · 按时间倒序 -->
+      <div class="exp-group" style="margin-top:12px;">
         <div class="gh">
-          <span class="date">1年内将过期积分</span>
-          <span class="days">2027-12-31 统一过期</span>
+          <span class="date">即将过期积分奖励</span>
+          <span class="days">按获取时间倒序</span>
           <span class="sum">共 5 分</span>
         </div>
         <div class="exp-row">
