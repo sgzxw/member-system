@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>珠免元旦 · 会员消费满额抽奖与奖励方案</title>
+<style>
+  :root { --red:#c8102e; --ink:#1f2329; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; }
+  .page { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#d6ebff 0%,#b9dcf7 100%); color:#17324d; border-radius:12px; padding:36px 32px; margin-bottom:24px; border:1px solid #a9cfef; }
+  header.hero h1 { margin:0; font-size:26px; }
+  header.hero p { margin:10px 0 0; font-size:13.5px; color:#3a5a78; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:20px; }
+  h2 { font-size:19px; margin:0 0 16px; padding-left:12px; border-left:4px solid var(--red); }
+  h3 { font-size:15px; margin:20px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#fdf2f4; color:#9e0c23; font-weight:600; white-space:nowrap; }
+  tr:nth-child(even) td { background:#fafafa; }
+  ul,ol { margin:8px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  .flow { background:#fafafa; border:1px dashed #d1d5db; border-radius:8px; padding:14px 16px; font-family:Consolas,Menlo,monospace; font-size:12.5px; white-space:pre-wrap; line-height:1.6; margin:10px 0; }
+  .note { background:#fff8e6; border:1px solid #f5d98b; border-radius:8px; padding:10px 14px; font-size:13px; margin:10px 0; }
+  .strong-note { background:#fdf2f4; border:1px solid #e8a4b0; border-radius:8px; padding:10px 14px; font-size:13px; margin:10px 0; }
+  .footer { text-align:center; color:var(--muted); font-size:12px; margin-top:24px; }
+  /* 活动总览海报 */
+  .poster { background:linear-gradient(165deg,#ffe27a 0%,#ffc75a 55%,#ffb04a 100%); border-radius:16px; padding:24px 26px 20px; color:#6b3300; box-shadow:0 4px 14px rgba(255,170,60,.25); }
+  .poster .p-title { text-align:center; font-size:34px; font-weight:800; color:#c8102e; letter-spacing:6px; margin:0; line-height:1.25; text-shadow:0 2px 0 #fff, 0 4px 10px rgba(160,30,20,.25); }
+  .poster .p-title .hl { color:#a30d20; }
+  .poster .prize { background:rgba(255,255,255,.72); border-radius:10px; padding:10px 16px; margin:12px auto 4px; max-width:420px; }
+  .poster .prize .pz-title { text-align:center; font-weight:700; color:#8a2b00; font-size:13px; letter-spacing:3px; margin-bottom:6px; }
+  .poster .prize ul { list-style:none; margin:0; padding:0; text-align:center; }
+  .poster .prize li { font-size:12.5px; color:#7a4a10; line-height:1.9; }
+  .poster .prize li b { color:#8a2b00; }
+  .poster .p-sub { text-align:center; margin:9px 0 15px; }
+  .poster .p-sub span { display:inline-block; background:rgba(255,255,255,.78); border:1px solid #f0b25a; color:#8a4a00; border-radius:16px; padding:2px 13px; font-size:12.5px; margin:3px 3px 0; }
+  .rule { display:flex; align-items:flex-start; gap:11px; background:rgba(255,255,255,.82); border-radius:10px; padding:8px 13px; margin:8px 0; }
+  .rule .num { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:#c8102e; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px; }
+  .rule .r-body { font-size:13.5px; }
+  .rule .r-body b { color:#8a2b00; }
+  .guide { margin-top:15px; }
+  .guide .g-title { display:block; width:max-content; margin:0 auto 11px; background:#c8102e; color:#fff; border-radius:16px; padding:3px 24px; font-size:14px; font-weight:700; letter-spacing:5px; }
+  .guide .g-label { font-size:12px; color:#8a2b00; font-weight:700; margin:10px 0 6px; }
+  .g-steps { display:flex; align-items:stretch; }
+  .g-step { flex:1; background:rgba(255,255,255,.88); border-radius:10px; padding:9px 6px; text-align:center; }
+  .g-step .g-ico { font-size:19px; }
+  .g-step .g-name { font-weight:700; color:#8a2b00; font-size:12.5px; margin-top:3px; }
+  .g-step .g-desc { font-size:10.5px; color:#9a6a2b; margin-top:2px; line-height:1.4; }
+  .g-arrow { align-self:center; color:#c8102e; font-weight:800; padding:0 5px; font-size:15px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .scn { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff; }
+  .scn h4 { margin:0 0 8px; font-size:14.5px; }
+  .scn .tagline { font-size:11px; display:inline-block; border-radius:10px; padding:1px 9px; margin-bottom:8px; font-weight:600; }
+  .tag-on { background:#E8EFFA; color:#1D4ED8; }
+  .tag-off { background:#FBEAEC; color:#C8102E; }
+  .status { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .status span { font-size:11px; background:#f3f4f6; border:1px solid var(--line); border-radius:8px; padding:2px 9px; }
+  .status span.hot { background:#fdf2f4; border-color:#e8a4b0; color:#9e0c23; font-weight:600; }
+  @media (max-width:760px){ .g-steps { flex-wrap:wrap; } .g-step { flex:1 1 40%; margin-bottom:6px; } .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <h1>珠免元旦 · 会员消费满额抽奖与奖励方案</h1>
+  <p>元旦档期活动 · 一等奖 iPhone 每天一台 · 门店购物满额累积抽奖次数 · 门店自设奖品池 · 线上邮寄到家 / 线下扫码领取 · 全程留痕可对账（本页为方案设计，交互原型另行输出）</p>
+</header>
+
+<section>
+  <h2>一、活动概述与目标</h2>
+  <h3>1.1 活动定位</h3>
+  <p>面向<b>全体注册会员</b>的<b>元旦档期</b>消费满额抽奖活动：会员在门店购买满指定金额（<b>XXXX 港币，后台可配置</b>）即累积抽奖次数；奖品池由<b>各门店自行设置</b>；<b>一等奖为 iPhone，每天开出一台</b>，作为吸引会员参与的核心爆点；抽奖分<b>线上</b>与<b>线下</b>两个场景——<b>线上中奖实物直接邮递到家</b>，<b>线下扫码登录后现场领取</b>，领取完成后生成领取记录，全程可查可对账。整体视觉延续现有抽奖端节庆风格（黄金底 + 红色主标题，参照「龙舞闹新春 福气满乾坤」版式）。</p>
+
+  <h3>1.2 活动总览</h3>
+  <div class="poster">
+    <h1 class="p-title">元旦迎新<br><span class="hl">福满珠免</span></h1>
+    <div class="p-sub">
+      <span>🎆 元旦档期限定</span><span>满额即送抽奖机会</span><span>门店自设奖品</span><span>线上邮寄到家</span><span>线下扫码领取</span>
+    </div>
+    <div style="background:#c8102e;color:#fff;border-radius:10px;padding:9px 14px;text-align:center;margin:10px 0 4px;">
+      <span style="font-size:16px;font-weight:800;letter-spacing:1px;">一等奖 · iPhone 每天一台！</span>
+      <div style="font-size:11px;opacity:.85;margin-top:2px;">活动期间每日开出一台 · 天天都有机会抱走新品 iPhone</div>
+    </div>
+    <div class="prize">
+      <div class="pz-title">— 活动奖品（门店奖品池示例） —</div>
+      <ul>
+        <li><b>特等奖</b> · 人头马X.O 1瓶</li>
+        <li><b>一等奖</b> · <b style="color:#c8102e;">iPhone（每天开出一台）</b></li>
+        <li><b>二等奖</b> · 大牌香化小样</li>
+        <li><b>三等奖</b> · 珠免定制小风扇</li>
+        <li><b>四等奖</b> · 珠免定制帆布袋</li>
+        <li><b>五等奖</b> · 小MO礼品周边</li>
+      </ul>
+    </div>
+    <div class="rule"><div class="num">1</div><div class="r-body"><b>满额累积次数</b>：门店购物实付每满 <b style="color:#c8102e;">XXXX 港币</b>累积 <b>1 次</b>抽奖机会（门槛与封顶后台可配置）</div></div>
+    <div class="rule"><div class="num">2</div><div class="r-body"><b>门店设置奖品</b>：各门店在后台配置<b>本店奖品池</b>（实物 / 优惠券 / 积分 / 谢谢参与），集团审核后生效</div></div>
+    <div class="rule"><div class="num">3</div><div class="r-body"><b>线上抽奖 · 邮寄到家</b>：免税MALL 内抽奖，实物中奖<b>填写地址直接邮递到家</b>，物流状态全程可见</div></div>
+    <div class="rule"><div class="num">4</div><div class="r-body"><b>线下抽奖 · 扫码领取</b>：门店现场<b>扫码登录</b>后抽奖，中奖由店员当场发放，<b>领取即留记录</b></div></div>
+    <div class="rule"><div class="num">5</div><div class="r-body"><b>全程留痕</b>：抽奖、中奖、领取三类记录完整落库，会员端「我的奖品」状态同步</div></div>
+    <div class="guide">
+      <div class="g-title">两条参与路径</div>
+      <div class="g-label">路径 A · 线上抽奖（邮寄到家）</div>
+      <div class="g-steps">
+        <div class="g-step"><div class="g-ico">🛍️</div><div class="g-name">门店购物</div><div class="g-desc">实付满 XXXX 港币</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🎟️</div><div class="g-name">累积次数</div><div class="g-desc">自动到账抽奖次数</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">📱</div><div class="g-name">线上抽奖</div><div class="g-desc">免税MALL 内转盘抽奖</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🏠</div><div class="g-name">邮寄到家</div><div class="g-desc">填地址 · 物流可跟踪</div></div>
+      </div>
+      <div class="g-label">路径 B · 线下抽奖（门店扫码领取）</div>
+      <div class="g-steps">
+        <div class="g-step"><div class="g-ico">🛍️</div><div class="g-name">门店购物</div><div class="g-desc">实付满 XXXX 港币</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">📷</div><div class="g-name">扫码登录</div><div class="g-desc">门店物料二维码进入</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🎰</div><div class="g-name">现场抽奖</div><div class="g-desc">本店奖品池内开奖</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">✅</div><div class="g-name">店员发放</div><div class="g-desc">确认领取 · 记录入库</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>1.3 目标评估指标</h3>
+  <table>
+    <tr><th>目标</th><th>指标</th><th>口径</th><th>目标值</th></tr>
+    <tr><td>拉动客单价</td><td>达标客单均价</td><td>达到抽奖门槛订单的平均实付金额</td><td>待运营确认</td></tr>
+    <tr><td>会员活跃</td><td>抽奖参与率</td><td>使用抽奖次数的会员数 ÷ 获得次数的会员数</td><td>待运营确认</td></tr>
+    <tr><td>线下促登录</td><td>扫码登录转化率</td><td>扫码后完成登录人数 ÷ 扫码人数</td><td>待运营确认</td></tr>
+    <tr><td>履约闭环</td><td>领取率 / 签收率</td><td>线下：已领取 ÷ 中奖数；线上：已签收 ÷ 中奖数</td><td>待运营确认</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>二、抽奖次数获取规则</h2>
+  <table>
+    <tr><th>规则项</th><th>规则设计（默认值，均可在后台调整）</th></tr>
+    <tr><td>抽奖门槛</td><td>门店购物<b>实付满 XXXX 港币</b>获得 1 次抽奖机会；<b>每满 XXXX 港币再累积 1 次</b>（阶梯累积，不按单笔拆分）</td></tr>
+    <tr><td>金额口径</td><td>按<b>实付金额（港币计价）</b>统计：扣除退款、积分抵扣与优惠券核验部分；线下门店小票与线上商城订单<b>统一累计</b></td></tr>
+    <tr><td>累积维度</td><td>建议按<b>活动周期内累计</b>（默认自然月），跨月不清零可选「按月清零 / 长期累计」两种模式</td></tr>
+    <tr><td>次数封顶</td><td>建议单会员<b>每月上限 5 次</b>（防刷，可配置），达到封顶后继续消费不再累积</td></tr>
+    <tr><td>次数有效期</td><td>建议<b>获得当月有效</b>（或获得后 30 天），到期未使用自动作废；会员端过期前 3 天推送提醒</td></tr>
+    <tr><td>到账方式</td><td>线下消费：小票绑定会员后<b>实时到账</b>；线上消费：订单<b>签收/完成后到账</b>（防退款套利）</td></tr>
+    <tr><td>退款处理</td><td>对应订单发生退款时：抽奖次数<b>未使用则扣回</b>；已使用不追回奖品，但记录该笔风险供风控审查</td></tr>
+  </table>
+  <div class="note">示例：会员 3 月在门店实付 2,400 港币（门槛 1,000 港币）→ 累积 2 次抽奖机会；当月又线上下单 1,100 港币并签收 → 累计 3 次；月封顶 5 次。</div>
+</section>
+
+<section>
+  <h2>三、奖品设置与管理（门店自设奖品池）</h2>
+  <h3>3.1 奖品类型</h3>
+  <table>
+    <tr><th>类型</th><th>说明</th><th>发放方式</th></tr>
+    <tr><td>实物奖品</td><td>门店精选商品、周边礼品、联名礼品等，门店配置图片与库存</td><td>线上中奖 → 邮寄到家；线下中奖 → 现场发放</td></tr>
+    <tr><td>优惠券</td><td>满减券 / 折扣券 / 品类券</td><td>中奖后<b>自动入会员卡包</b>，按券规则使用</td></tr>
+    <tr><td>积分</td><td>固定积分值</td><td>中奖后<b>自动入账</b>，入积分明细</td></tr>
+    <tr><td>谢谢参与</td><td>未中奖兜底展示</td><td>仅展示，无发放动作</td></tr>
+  </table>
+
+  <h3>3.2 门店后台配置项</h3>
+  <ul>
+    <li><b>奖品信息</b>：名称、图片、类型、奖品说明、单次发放数量；</li>
+    <li><b>库存管理</b>：设置总库存与预警线，库存为 0 时该奖品<b>自动停止开出</b>（概率权重归零，不影响其他奖品）；</li>
+    <li><b>每日限量投放</b>（一等奖 iPhone 专用机制）：iPhone <b>每天投放 1 台</b>，按日放量——当日投放 1 台、当日有效，24 点未开出自动回收并计入次日投放；后台按「日历」展示每日开出记录，会员端抽奖页<b>公示「今日已开出 / 今日 iPhone 待开出」</b>状态，强化每天参与动力；</li>
+    <li><b>中奖概率</b>：按权重配置（后台汇总展示实际概率，用于概率公示）；</li>
+    <li><b>适用门店</b>：奖品池按门店维度隔离，A 店配置不影响 B 店；集团可统一下发公共奖品池，门店在其上叠加本店奖品；</li>
+    <li><b>审核流</b>：门店提交奖品配置 → <b>集团运营审核</b>（价值上限、品类合规、概率合理性）→ 审核通过后生效，变更需重新审核。</li>
+  </ul>
+  <div class="strong-note">合规提示：抽奖式有奖销售最高奖品价值需符合《反不正当竞争法》规定（最高奖不超过 5 万元）；中奖概率与奖品清单须在活动页面公示；概率与库存调整留操作日志。</div>
+</section>
+
+<section>
+  <h2>四、两个抽奖场景</h2>
+  <div class="grid2">
+    <div class="scn">
+      <span class="tagline tag-on">场景 A · 线上抽奖</span>
+      <h4>免税MALL / 会员小程序内抽奖，实物邮寄到家</h4>
+      <ul>
+        <li><b>入口</b>：会员中心「幸运抽奖」；消费达标后推送「您有 1 次抽奖机会」提醒；</li>
+        <li><b>前提</b>：会员已登录（未登录先登录）；</li>
+        <li><b>抽奖</b>：展示剩余次数 → 转盘开奖（本活动通用奖品池 + 门店奖品池按消费归属门店合并展示）；</li>
+        <li><b>虚拟奖品</b>（券 / 积分）：中奖后<b>即时自动入账</b>，无后续动作；</li>
+        <li><b>实物奖品</b>：中奖后进入「待发货」，会员<b>填写收货地址</b>（限可配送区域）→ 门店 / 仓发货 → 回传快递单号 → 状态流转「邮寄中 → 已签收」；</li>
+        <li><b>超时规则</b>：建议中奖后 <b>15 天</b>内未填地址视为放弃，奖品回到库存、记录状态「已过期」。</li>
+      </ul>
+      <div class="flow">消费达标 → 次数+1 → 线上抽奖页开奖
+  ├─ 券/积分 → 自动入账（终态：已完成）
+  └─ 实物 → 填写收货地址 → 门店/仓发货（快递单号）
+        → 邮寄中 → 会员签收（终态：已签收）</div>
+    </div>
+    <div class="scn">
+      <span class="tagline tag-off">场景 B · 线下抽奖</span>
+      <h4>门店现场扫码登录抽奖，当场领取并留记录</h4>
+      <ul>
+        <li><b>物料</b>：收银台 / 服务台放置活动二维码（含门店参数），或收银 Pad 唤起；</li>
+        <li><b>扫码登录</b>：顾客扫码 → 手机号验证码登录 / 会员码识别 → 进入本店抽奖页（展示本店奖品池与剩余次数）；</li>
+        <li><b>抽奖</b>：现场开奖（大屏 / 手机端动画）；</li>
+        <li><b>实物中奖</b>：店员按中奖记录<b>当场发放</b> → 顾客在店员端确认领取（点选确认 / 会员码验证）→ 记录<b>领取时间、门店、奖品、会员、经手店员工号</b>；</li>
+        <li><b>虚拟中奖</b>：同样自动入账，店员可引导查看卡包；</li>
+        <li><b>留痕</b>：领取完成后该中奖记录状态变「已领取」，<b>不可重复领取</b>；会员端「我的奖品」同步可见；</li>
+        <li><b>跨店领取</b>：默认限<b>中奖当场领取</b>；可选支持「7 天内到同门店凭会员码领取」作为运营开关。</li>
+      </ul>
+      <div class="flow">门店购物达标 → 扫门店码 → 登录会员
+→ 现场开奖 → 实物中奖 → 店员发放
+→ 顾客确认领取 → 生成领取记录
+（时间 / 门店 / 奖品 / 会员 / 店员工号）→ 状态「已领取」</div>
+    </div>
+  </div>
+  <div class="note">两场景共用同一份抽奖次数与中奖记录台账，仅「发放方式」不同：线上走邮寄履约流，线下走当场领取登记流，后台可按场景拆分统计。</div>
+</section>
+
+<section>
+  <h2>五、记录台账与状态机</h2>
+  <h3>5.1 三张核心台账</h3>
+  <table>
+    <tr><th>台账</th><th>关键字段</th><th>用途</th></tr>
+    <tr><td>抽奖记录</td><td>会员、时间、场景（线上/线下）、消耗次数、抽奖结果（奖品/谢谢参与）、门店归属</td><td>参与分析、次数对账、风控审计</td></tr>
+    <tr><td>中奖记录</td><td>会员、奖品、门店、状态、中奖时间、失效时间</td><td>奖品履约跟踪、超时过期处理</td></tr>
+    <tr><td>领取/发放记录</td><td>线下：领取时间、门店、经手店员工号、会员确认方式；线上：收货地址、快递单号、发货/签收时间</td><td>发放留痕、对账与客诉追溯</td></tr>
+  </table>
+
+  <h3>5.2 中奖记录状态机</h3>
+  <div class="status">
+    <span class="hot">待领取（线下）</span><span>店员发放 → 顾客确认</span><span class="hot">已领取</span>
+    <span class="hot">待发货（线上）</span><span>填写地址 → 发货</span><span>邮寄中</span><span>已签收</span>
+    <span>已过期</span><span>已作废（风控）</span>
+  </div>
+  <ul>
+    <li><b>会员端「我的奖品」</b>：按状态分区展示——待领取 / 待发货（待填地址）/ 邮寄中 / 已完成 / 已过期；</li>
+    <li><b>后台管理端</b>：门店店员端只处理本店「待领取」记录；门店管理员可查看本店全部记录；集团运营可查全量并导出对账。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>六、风控与合规设计</h2>
+  <ul>
+    <li><b>防刷限制</b>：单账号每月抽奖次数封顶；单设备单日抽奖频次限制；异常账号（退款率过高、多账号同设备）标记审查；</li>
+    <li><b>退款防套利</b>：线下消费实时到账的次数，若对应订单退款且次数未使用则扣回；已使用的中奖记录标记，供人工审查；</li>
+    <li><b>概率公示</b>：活动页公示各奖品概率与奖品清单；后台概率调整全程留操作日志；</li>
+    <li><b>奖品价值管控</b>：门店奖品提交集团审核，单件价值与整体预算受控，最高奖价值符合法规上限；</li>
+    <li><b>身份核验</b>：线下领取须「登录手机号 + 会员码」双重确认，避免冒领；店员操作须工号登录，操作留痕。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>七、角色与权限</h2>
+  <table>
+    <tr><th>角色</th><th>主要操作</th></tr>
+    <tr><td>会员</td><td>查看次数、线上抽奖、填地址、查看我的奖品与物流；线下扫码登录、现场抽奖、确认领取</td></tr>
+    <tr><td>门店店员</td><td>店员端登录 → 处理本店「待领取」中奖记录 → 发放并登记 → 顾客确认</td></tr>
+    <tr><td>门店管理员</td><td>配置本店奖品池（名称/图片/库存/概率）→ 提交集团审核；查看本店抽奖与领取记录</td></tr>
+    <tr><td>集团运营</td><td>活动配置（门槛 XXXX、封顶、有效期、周期）、奖品审核、公共奖品池下发、全量记录报表与对账导出</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>八、现有抽奖端系统与实施落地方案</h2>
+  <p>本活动<b>不新建系统</b>，计划在现有抽奖端系统上优化落地。抽奖端入口（活动按 <code>aid</code> 参数标识活动实例）：</p>
+  <p style="text-align:center;margin:14px 0;">
+    <a href="https://plugins.zhzmgroup.com/web/index?aid=17#/" target="_blank" style="display:inline-block;background:#c8102e;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:24px;padding:10px 34px;">🎰 打开抽奖端系统（直接跳转）</a>
+    <span style="display:block;font-size:12px;color:#6b7280;margin-top:6px;">plugins.zhzmgroup.com/web/index?aid=17#/</span>
+  </p>
+
+  <h3>8.1 现状查看（仅查看，未做任何操作）</h3>
+  <p>重新打开链接后页面完整渲染。该系统为珠海免税现有<b>大转盘抽奖（Pad 端）</b>，活动实例 <code>aid=17</code> 主题为「龙舞闹新春 福气满乾坤」，页面结构：</p>
+  <ul>
+    <li><b>顶部</b>：珠海免税 + 珠海免税MALL 双品牌 Logo；<b>主标题</b>：红色立体大字节庆主题；</li>
+    <li><b>左侧「活动奖品」列表</b>：按等级展示——特等奖 人头马X.O 1瓶、一等奖 人头马CLUB 1瓶、二等奖 大牌香化小样、三等奖 珠免定制小风扇、四等奖 珠免定制帆布袋、五等奖 小MO礼品周边；</li>
+    <li><b>右侧大转盘</b>：六宫格转盘（奖品与左侧列表一致），中间「<b>点击抽奖</b>」按钮；黄金底节庆配色；</li>
+    <li><b>状态渲染</b>：系统按活动状态切换页面——首次加载曾显示「活动已结束」状态页，重载后恢复完整抽奖界面，说明活动状态机已内建。</li>
+  </ul>
+  <div style="text-align:center;">
+    <img src="images/draw-system-home.png" alt="抽奖端现有界面：龙舞闹新春大转盘" style="max-width:640px;width:100%;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);">
+    <div style="font-size:12px;color:#6b7280;margin-top:8px;">抽奖端现有界面（aid=17 · 大转盘 Pad 端）· 本次仅查看未做任何操作</div>
+  </div>
+
+  <h3>8.2 实施落地方案（基于该系统优化）</h3>
+  <table>
+    <tr><th>落地项</th><th>在现有系统上的优化内容</th></tr>
+    <tr><td>活动实例配置</td><td>复用系统 <code>aid</code> 活动机制，新建元旦活动实例「<b>元旦迎新 · 福满珠免</b>」：配置活动周期（建议覆盖元旦前一周至 1 月中旬）、抽奖门槛（满 XXXX 港币 / 次）、月度封顶与次数有效期；活动按状态流转（未开始 / 进行中 / 已结束，现有状态机已支持）；整体视觉沿用现有节庆模板（黄金底 + 红色主标题），仅替换主题文案与奖品素材</td></tr>
+    <tr><td>次数接入</td><td>门店 POS 小票绑定会员后调用系统次数接口实时累积；线上订单签收后到账；次数余量在抽奖页展示</td></tr>
+    <tr><td>奖品池</td><td>在系统已有奖品 / 活动配置能力上增加<b>门店维度奖品池</b>：门店后台配置奖品与库存、概率权重，提交集团审核后在该店活动实例生效；一等奖 iPhone 采用<b>每日限量投放</b>机制（每天 1 台、当日有效、未开出自动滚入次日），抽奖页公示「今日 iPhone 待开出」状态</td></tr>
+    <tr><td>页面状态补全</td><td>在现有「活动已结束」等状态页基础上，补全「登录引导」「次数不足」「可抽奖」「中奖结果」四类界面态，保持现有视觉风格</td></tr>
+    <tr><td>线上场景</td><td>抽奖端内直接抽奖；实物中奖在系统内收集收货地址，发货回传快递单号，会员端跟踪物流至签收</td></tr>
+    <tr><td>线下场景</td><td>门店物料二维码携带<b>门店参数</b>跳转本系统（链接与 aid=17 同构），扫码登录后现场抽奖；店员端登记发放，生成领取记录（时间 / 门店 / 奖品 / 会员 / 店员工号）</td></tr>
+    <tr><td>记录与报表</td><td>抽奖、中奖、领取三类记录落库于该系统，提供门店与集团两级查询导出；对账口径见本方案第五节</td></tr>
+  </table>
+  <div class="note">落地顺序建议：① 活动实例与门槛配置 → ② 门店奖品池与审核流 → ③ 线上抽奖与邮寄履约 → ④ 线下扫码领取与登记 → ⑤ 台账报表与风控。每一步均复用现有系统账号体系与活动框架，无需另行开发登录。</div>
+</section>
+
+<section>
+  <h2>九、原型页面规划（后续输出）</h2>
+  <table>
+    <tr><th>端</th><th>页面</th><th>核心内容</th></tr>
+    <tr><td rowspan="3">会员端（小程序/H5）</td><td>活动页 · 抽奖页</td><td>活动规则、剩余次数、转盘抽奖、中奖弹窗</td></tr>
+    <tr><td>我的奖品</td><td>状态分区（待领取/待发货/邮寄中/已完成/已过期）、地址填写、物流跟踪</td></tr>
+    <tr><td>线下扫码抽奖页</td><td>扫码进入、登录、本店奖品池开奖、领取指引</td></tr>
+    <tr><td rowspan="2">门店端</td><td>店员发放登记页</td><td>待领取列表、发放登记（奖品/会员/工号）、顾客确认</td></tr>
+    <tr><td>门店奖品配置</td><td>奖品增删改、库存与预警、概率权重、提交审核</td></tr>
+    <tr><td>后台管理端</td><td>活动配置 · 记录报表</td><td>门槛/封顶/有效期配置、三台账查询导出、参与率与履约指标</td></tr>
+  </table>
+</section>
+
+<div class="footer">© 2026 珠海免税 · 元旦档期活动方案设计稿 · 文中金额与规则均为示例，以运营配置为准</div>
+</div>
+</body>
+</html>
