@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>珠免门店全员营销拉新积分奖励 · 产品设计方案</title>
+<style>
+  :root { --red:#c8102e; --ink:#1f2329; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; }
+  .page { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#d6ebff 0%,#b9dcf7 100%); color:#17324d; border-radius:12px; padding:36px 32px; margin-bottom:24px; border:1px solid #a9cfef; }
+  header.hero h1 { margin:0; font-size:26px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:20px; }
+  h2 { font-size:19px; margin:0 0 16px; padding-left:12px; border-left:4px solid var(--red); }
+  h3 { font-size:15px; margin:20px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#fdf2f4; color:#9e0c23; font-weight:600; white-space:nowrap; }
+  tr:nth-child(even) td { background:#fafafa; }
+  ul,ol { margin:8px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  .flow { background:#fafafa; border:1px dashed #d1d5db; border-radius:8px; padding:14px 16px; font-family:Consolas,Menlo,monospace; font-size:12.5px; white-space:pre-wrap; line-height:1.6; margin:10px 0; }
+  .note { background:#fff8e6; border:1px solid #f5d98b; border-radius:8px; padding:10px 14px; font-size:13px; margin:10px 0; }
+  .strong-note { background:#fdf2f4; border:1px solid #e8a4b0; border-radius:8px; padding:10px 14px; font-size:13px; margin:10px 0; }
+  .footer { text-align:center; color:var(--muted); font-size:12px; margin-top:24px; }
+  .proto-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:12px 0 4px; }
+  .proto-grid figure { margin:0; }
+  .phone { border:1px solid #d1d5db; border-radius:16px; background:#f7f8fa; overflow:hidden; font-size:10.5px; line-height:1.45; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .ph-nav { display:flex; align-items:center; justify-content:space-between; padding:7px 9px; background:#fff; border-bottom:1px solid #eee; }
+  .ph-nav .t { font-weight:600; font-size:11.5px; }
+  .ph-nav .l, .ph-nav .r { color:#666; font-size:11px; width:30px; }
+  .ph-nav .r { text-align:right; }
+  .ph-body { padding:7px; }
+  .card { background:#fff; border-radius:8px; padding:8px; margin-top:7px; }
+  .muted { color:#999; }
+  .ico { width:22px; height:22px; border-radius:6px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; margin:0 auto 3px; }
+  .pill-btn { border:1px solid #c8102e; color:#c8102e; border-radius:12px; padding:1px 8px; font-size:10px; }
+  .solid-btn { background:#c8102e; color:#fff; border-radius:12px; padding:2px 10px; font-size:10px; }
+  .figcap { font-size:12px; text-align:center; color:var(--ink); padding:7px 4px 0; }
+  @media (max-width:760px){ .proto-grid { grid-template-columns:repeat(2,1fr); } }
+  .chart-row { display:flex; gap:14px; flex-wrap:wrap; margin:12px 0; }
+  .chart-box { flex:1 1 300px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px 6px; min-width:280px; }
+  /* 活动总览海报（参考企微拉新激励计划版式） */
+  .poster { background:linear-gradient(165deg,#ffe27a 0%,#ffc75a 55%,#ffb04a 100%); border-radius:16px; padding:24px 26px 20px; color:#6b3300; box-shadow:0 4px 14px rgba(255,170,60,.25); }
+  .poster .p-title { text-align:center; font-size:23px; font-weight:800; color:#8a2b00; letter-spacing:1px; margin:0; }
+  .poster .p-title .hl { color:#c8102e; }
+  .poster .p-sub { text-align:center; margin:9px 0 15px; }
+  .poster .p-sub span { display:inline-block; background:rgba(255,255,255,.78); border:1px solid #f0b25a; color:#8a4a00; border-radius:16px; padding:2px 13px; font-size:12.5px; margin:3px 3px 0; }
+  .rule { display:flex; align-items:flex-start; gap:11px; background:rgba(255,255,255,.82); border-radius:10px; padding:8px 13px; margin:8px 0; }
+  .rule .num { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:#c8102e; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px; }
+  .rule .r-body { font-size:13.5px; }
+  .rule .r-body b { color:#8a2b00; }
+  .guide { margin-top:15px; text-align:center; }
+  .guide .g-title { display:inline-block; background:#c8102e; color:#fff; border-radius:16px; padding:3px 24px; font-size:14px; font-weight:700; margin-bottom:11px; letter-spacing:5px; }
+  .g-steps { display:flex; align-items:stretch; }
+  .g-step { flex:1; background:rgba(255,255,255,.88); border-radius:10px; padding:9px 6px; text-align:center; }
+  .g-step .g-ico { font-size:19px; }
+  .g-step .g-name { font-weight:700; color:#8a2b00; font-size:12.5px; margin-top:3px; }
+  .g-step .g-desc { font-size:10.5px; color:#9a6a2b; margin-top:2px; line-height:1.4; }
+  .g-arrow { align-self:center; color:#c8102e; font-weight:800; padding:0 5px; font-size:15px; }
+  @media (max-width:760px){ .g-steps { flex-wrap:wrap; } .g-step { flex:1 1 40%; margin-bottom:6px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <h1>珠免门店全员营销拉新积分奖励 · 产品设计方案</h1>
+</header>
+
+<section>
+  <h2>一、背景与目标</h2>
+  <h3>1.1 业务背景</h3>
+  <p><b>通过数据报表看到，珠港进境店销售额出现下滑，其中烟类下降尤为明显。</b>核心原因是旅行团进店量减少——免税购物高度依赖进店转化，只有把旅行团带回门店，才有成交机会。因此，「如何为门店引流、让带团人员主动带队进店」是当前最需要解决的经营问题。</p>
+  <p>本次以<b>全员企微拉新积分奖励</b>模式开展：面向<b>全员开放</b>，<b>扫二维码即可成为推广员</b>，无需提交资料审核；成为推广员后自动生成<b>专属企微码</b>（带推广员 ID 参数，导购员各持己码）；<b>团员在门店先添加导购员企微，弹出小程序卡片完成注册，绑定推广员</b>，后续消费按规则获得积分奖励——<b>整体流程与现有线下门店拉新流程一致</b>，复用现有企微拉新链路，客户操作习惯不变。</p>
+  <p>奖励规则明确为<b>双重奖励</b>：<b>注册团员送企微拉新积分</b>（<b>仅限首次注册的新会员</b>，已注册过的会员不计算拉新业绩）；<b>推广员按成交奖励积分</b>——团员成交后按交易额 <b style="color:#c8102e;">1.5%</b> 赠送（每位团员限<b>前两笔</b>），涉及退款对相应积分<b>冻结追回</b>，避免资损；积分成交后即时入账并可见（冻结 1 天，次日解冻可用）。</p>
+  <p>以<b>全员营销</b>为目标，让每一位带团人员都成为门店的「编外导购」，通过积分激励激活带队进店，为门店引流促成交。</p>
+
+  <h3>1.2 方案总览</h3>
+  <div class="poster">
+    <h1 class="p-title">全员<span class="hl">「企微拉新」</span>积分奖励计划</h1>
+    <div class="p-sub">
+      <span>人人可参加</span><span>无需资料审核</span><span>积分即到账</span><span>退款有保障</span>
+    </div>
+    <div class="rule"><div class="num">1</div><div class="r-body"><b>全员一键参加</b>：扫二维码即可成为推广员，无需提交资料、无需人工审核</div></div>
+    <div class="rule"><div class="num">2</div><div class="r-body"><b>注册即奖（仅限新会员）</b>：团员<b style="color:#c8102e;">首次注册</b>新会员并绑定成功，推广员即获得<b>企微拉新积分</b>；<b>已注册过的老会员不计算拉新业绩</b></div></div>
+    <div class="rule"><div class="num">3</div><div class="r-body"><b>成交加奖</b>：按团员交易额 <b style="color:#c8102e;">1.5%</b> 奖励积分，每位团员限<b>前两笔</b></div></div>
+    <div class="rule"><div class="num">4</div><div class="r-body"><b>积分实时到账</b>：成交后积分<b>即时入账并可见</b>，冻结 <b style="color:#c8102e;">1 天</b>，次日解冻即可使用</div></div>
+    <div class="rule"><div class="num">5</div><div class="r-body"><b>退款有保障</b>：涉及退款的订单，对应积分<b>冻结追回</b>，避免资损</div></div>
+    <div class="guide">
+      <div class="g-title">操作指引</div>
+      <div class="g-steps" style="font-size:9.5px;">
+        <div class="g-step"><div class="g-ico">📱</div><div class="g-name">扫码申请</div><div class="g-desc">成为推广员，无需审核</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🧑‍💼</div><div class="g-name">企微拉新码</div><div class="g-desc">带推广员 ID，人手一码</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🤝</div><div class="g-name">团员加企微</div><div class="g-desc">先加企微，绑定推广员</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🎁</div><div class="g-name">注册送积分</div><div class="g-desc">首次注册新会员计业绩</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🛍️</div><div class="g-name">团员消费</div><div class="g-desc">推广员获积分奖励（冻结）</div></div>
+        <div class="g-arrow">➜</div>
+        <div class="g-step"><div class="g-ico">🔓</div><div class="g-name">解冻提现</div><div class="g-desc">第二天积分解冻，可完成提现</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>1.3 项目目标评估指标</h3>
+  <table>
+    <tr><th>目标</th><th>指标</th><th>口径</th><th>目标值</th></tr>
+    <tr><td>推广员规模化</td><td>有效推广员数量</td><td>成为推广员且近 30 天至少绑定 1 名团员的人数</td><td>待运营确认</td></tr>
+    <tr><td>团员沉淀</td><td>新增绑定团员数</td><td>通过企微码完成注册绑定的会员数</td><td>待运营确认</td></tr>
+    <tr><td>交易转化</td><td>团员订单渗透率</td><td><b>在门店购物的订单人数</b> ÷ 绑定团员总数</td><td>待运营确认</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>二、参与方式与核心流程</h2>
+  <h3>2.1 参与方式（全员开放）</h3>
+  <ul>
+    <li><b>扫二维码即可参加</b>：一键申请成为推广员，<b>无需提交资料、无需资料审核</b>；</li>
+    <li><b>专属企微码推广</b>：成为推广员后自动生成<b>带推广员 ID 参数的专属企微码</b>，导购员人手一码；</li>
+    <li><b>先加企微绑定</b>：团员先添加导购员企微，弹出小程序卡片完成注册，即自动绑定至该推广员，后续消费按规则获得积分奖励；</li>
+    <li><b>积分奖励（双重）</b>：<b>注册即奖</b>——团员首次注册新会员绑定成功送<b>企微拉新积分</b>；<b>成交加奖</b>——按团员交易额 <b>1.5%</b> 奖励积分（每位团员限前两笔），成交后积分即时可见，冻结 1 天次日解冻，无需转账打款。</li>
+  </ul>
+
+  <h3>2.2 推广员加入与企微码生成</h3>
+  <div class="flow">扫二维码 → 一键申请成为推广员（无需资料审核、无需人工干预）
+        ▼
+申请成功，自动开通积分账户与入口：
+  ① 再次扫码 → 直接进入积分主页
+  ② 小程序「会员中心」出现「拉新积分」固定入口
+        ▼
+自动生成专属企微码（带推广员 ID 参数）
+  —— 导购员各持己码，投放门店/带团触点</div>
+
+  <h3>2.3 团员拉新注册流程（与现有线下门店拉新流程一致）</h3>
+  <div class="flow">团员在门店扫导购员企微码（先加企微）
+        ▼
+添加企微好友，绑定推广员（企微留资）
+        ▼
+添加成功后弹出小程序卡片
+        ▼
+点击卡片完成小程序注册
+（首次注册的新会员计拉新业绩，已注册会员不计算）
+        ▼
+绑定完成，后续消费按规则送积分</div>
+  <div class="note"><b>流程说明</b>：本流程与<b>现有线下门店拉新流程完全一致</b>——先加企微、再弹出小程序卡片完成注册，复用现有企微拉新链路与系统能力，客户与导购的操作习惯均不变，仅需在企微码上叠加推广员 ID 参数实现归属绑定。</div>
+
+  <h3>2.4 团员绑定规则</h3>
+  <div class="strong-note"><b>业绩口径</b>：<b>仅首次注册的新会员计算拉新业绩与积分</b>——已经注册过小程序会员的，不计算拉新业绩、不发放企微拉新积分；绑定关系在首次注册时一次性建立，<b>不存在换绑推广员</b>。</div>
+  <table>
+    <tr><th>编号</th><th>规则</th></tr>
+    <tr><td>JR-01</td><td>团员通过企微码添加企微并完成小程序<b>首次注册</b>后，自动绑定至该推广员名下</td></tr>
+    <tr><td>JR-02</td><td><b>仅首次注册的新会员计算拉新业绩</b>：已注册过小程序会员的，不计算拉新业绩、不发放企微拉新积分</td></tr>
+    <tr><td>JR-03</td><td>绑定关系在首次注册时一次性建立并保持不变，<b>不存在换绑</b>；绑定对客户交易无感，正常下单流程</td></tr>
+  </table>
+
+  <h3>2.5 积分奖励规则</h3>
+  <table>
+    <tr><th>编号</th><th>规则</th></tr>
+    <tr><td>CR-01</td><td><b>企微拉新积分</b>：团员通过企微码<b>首次注册</b>新会员并绑定成功，推广员即获得<b>企微拉新积分</b>（奖励值可配置）；已注册会员不计算拉新业绩</td></tr>
+    <tr><td>CR-02</td><td><b>成交奖励积分</b>：团员成交后按<b>交易额的 1.5%</b> 奖励积分，每位团员仅<b>前两笔</b>订单赠送</td></tr>
+    <tr><td>CR-03</td><td><b>退款冻结追回</b>：涉及退款的订单，对应积分先<b>冻结</b>、后<b>追回</b>，避免退款导致资损</td></tr>
+    <tr><td>CR-04</td><td><b>到账与解冻</b>：成交后积分<b>即时入账并可见</b>，设 <b>1 天冻结期</b>，次日解冻后即可按现有积分规则使用</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>三、投入产出比评估</h2>
+  <p style="color:#c8102e; font-weight:700; font-size:13.5px; margin:6px 0;">以下评估基于珠港进境店、珠澳进境店 2025 年 4–7 月与 2026 年 4–7 月国内旅客（旅行团构成的大陆旅客）销售额、毛利额与客流报表数据，按 6 月同比降低销售额测算拉新产出，后续通过拉取证件信息的订单准确数据修正评估。</p>
+
+  <h3>3.1 数据依据：国内旅客月度销售额、毛利额与客流对比（4–7 月）</h3>
+  <p style="font-size:13px; margin:8px 0 4px;"><b>珠港进境店</b></p>
+  <table style="max-width:860px; font-size:12.5px;">
+    <tr><th>月份</th><th>2025 销售额</th><th>2026 销售额</th><th>销售同比</th><th>2025 客流</th><th>2026 客流</th><th>客流同比</th></tr>
+    <tr><td>4 月</td><td>346.03 万</td><td>409.94 万</td><td style="color:#2e7d32;">+63.91 万（+18.5%）</td><td>8,291</td><td>9,954</td><td style="color:#2e7d32;">+1,663（+20.1%）</td></tr>
+    <tr><td>5 月</td><td>400.96 万</td><td>380.02 万</td><td style="color:#c8102e;">-20.94 万（-5.2%）</td><td>8,932</td><td>9,203</td><td style="color:#2e7d32;">+271（+3.0%）</td></tr>
+    <tr><td><b>6 月</b></td><td>340.01 万</td><td><b>275.99 万</b></td><td style="color:#c8102e;"><b>-64.01 万（-18.8%）</b></td><td>7,741</td><td><b>6,930</b></td><td style="color:#c8102e;"><b>-811（-10.5%）</b></td></tr>
+    <tr><td>7 月</td><td>407.69 万</td><td>310.25 万</td><td style="color:#c8102e;">-97.44 万（-23.9%）</td><td>8,586</td><td>7,751</td><td style="color:#c8102e;">-835（-9.7%）</td></tr>
+  </table>
+
+  <p style="font-size:13px; margin:10px 0 4px;"><b>珠港进境店 · 毛利额</b></p>
+  <table style="max-width:620px; font-size:12.5px;">
+    <tr><th>月份</th><th>2025 毛利额</th><th>2026 毛利额</th><th>同比差额</th></tr>
+    <tr><td>4 月</td><td>147.26 万</td><td>144.45 万</td><td style="color:#c8102e;">-2.81 万</td></tr>
+    <tr><td>5 月</td><td>154.28 万</td><td>134.42 万</td><td style="color:#c8102e;">-19.86 万</td></tr>
+    <tr><td><b>6 月</b></td><td>132.47 万</td><td><b>95.48 万</b></td><td style="color:#c8102e;"><b>-36.99 万</b></td></tr>
+    <tr><td>7 月</td><td>154.59 万</td><td>101.16 万</td><td style="color:#c8102e;">-53.43 万</td></tr>
+  </table>
+
+  <div class="chart-row">
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">销售额（万港元）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">420</text>
+        <text x="38" y="77" font-size="9" fill="#9aa0a6" text-anchor="end">360</text>
+        <text x="38" y="120" font-size="9" fill="#9aa0a6" text-anchor="end">300</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">260</text>
+        <polyline points="50,99 140,40 230,105 320,33" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,31 140,63 230,173 320,137" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="99" r="4" fill="#3f51b5"/><circle cx="140" cy="40" r="4" fill="#3f51b5"/><circle cx="230" cy="105" r="4" fill="#3f51b5"/><circle cx="320" cy="33" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="31" r="4" fill="#c8871a"/><circle cx="140" cy="63" r="4" fill="#c8871a"/><circle cx="230" cy="173" r="4" fill="#c8871a"/><circle cx="320" cy="137" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">客流（订单数）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">10,500</text>
+        <text x="38" y="99" font-size="9" fill="#9aa0a6" text-anchor="end">8,500</text>
+        <text x="38" y="164" font-size="9" fill="#9aa0a6" text-anchor="end">7,000</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">6,500</text>
+        <polyline points="50,114 140,87 230,137 320,101" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,43 140,75 230,172 320,137" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="114" r="4" fill="#3f51b5"/><circle cx="140" cy="87" r="4" fill="#3f51b5"/><circle cx="230" cy="137" r="4" fill="#3f51b5"/><circle cx="320" cy="101" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="43" r="4" fill="#c8871a"/><circle cx="140" cy="75" r="4" fill="#c8871a"/><circle cx="230" cy="172" r="4" fill="#c8871a"/><circle cx="320" cy="137" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">毛利额（万港元）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">160</text>
+        <text x="38" y="99" font-size="9" fill="#9aa0a6" text-anchor="end">130</text>
+        <text x="38" y="144" font-size="9" fill="#9aa0a6" text-anchor="end">110</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">90</text>
+        <polyline points="50,59 140,43 230,93 320,42" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,66 140,88 230,177 320,164" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="59" r="4" fill="#3f51b5"/><circle cx="140" cy="43" r="4" fill="#3f51b5"/><circle cx="230" cy="93" r="4" fill="#3f51b5"/><circle cx="320" cy="42" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="66" r="4" fill="#c8871a"/><circle cx="140" cy="88" r="4" fill="#c8871a"/><circle cx="230" cy="177" r="4" fill="#c8871a"/><circle cx="320" cy="164" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+  </div>
+  <p style="font-size:12.5px; color:#6b7280; margin:4px 0;">数据来源：珠港进境店国内旅客月度销售报表（2025 年 4–7 月 vs 2026 年 4–7 月），均基于旅行团构成的大陆旅客（国内旅客）口径。2026 年 5 月起销售额由同比增长转为下降，5–6 月客流陡然下降、7 月起趋于平缓，<b>业绩拐点在 6 月</b>（销售额 275.99 万、毛利额 95.48 万），客流、销售额与毛利额同步下滑，与旅行团进店减少的趋势一致；4–7 月毛利额累计同比 <b>-113.09 万</b>（588.60 万 → 475.51 万）。</p>
+
+  <p style="font-size:13px; margin:14px 0 4px;"><b>珠澳进境店</b></p>
+  <table style="max-width:860px; font-size:12.5px;">
+    <tr><th>月份</th><th>2025 销售额</th><th>2026 销售额</th><th>销售同比</th><th>2025 客流</th><th>2026 客流</th><th>客流同比</th></tr>
+    <tr><td>4 月</td><td>504.65 万</td><td>610.11 万</td><td style="color:#2e7d32;">+105.46 万（+20.9%）</td><td>14,142</td><td>17,640</td><td style="color:#2e7d32;">+3,498（+24.7%）</td></tr>
+    <tr><td>5 月</td><td>505.14 万</td><td>440.02 万</td><td style="color:#c8102e;">-65.12 万（-12.9%）</td><td>12,266</td><td>11,850</td><td style="color:#c8102e;">-416（-3.4%）</td></tr>
+    <tr><td><b>6 月</b></td><td>339.17 万</td><td><b>307.26 万</b></td><td style="color:#c8102e;"><b>-31.91 万（-9.4%）</b></td><td>8,989</td><td><b>8,357</b></td><td style="color:#c8102e;"><b>-632（-7.0%）</b></td></tr>
+    <tr><td>7 月</td><td>426.08 万</td><td>424.36 万</td><td style="color:#c8102e;">-1.73 万（-0.4%）</td><td>11,191</td><td>11,467</td><td style="color:#2e7d32;">+276（+2.5%）</td></tr>
+  </table>
+
+  <p style="font-size:13px; margin:10px 0 4px;"><b>珠澳进境店 · 毛利额</b></p>
+  <table style="max-width:620px; font-size:12.5px;">
+    <tr><th>月份</th><th>2025 毛利额</th><th>2026 毛利额</th><th>同比差额</th></tr>
+    <tr><td>4 月</td><td>213.39 万</td><td>262.68 万</td><td style="color:#2e7d32;">+49.29 万</td></tr>
+    <tr><td>5 月</td><td>188.18 万</td><td>176.77 万</td><td style="color:#c8102e;">-11.41 万</td></tr>
+    <tr><td><b>6 月</b></td><td>142.37 万</td><td><b>123.62 万</b></td><td style="color:#c8102e;"><b>-18.75 万</b></td></tr>
+    <tr><td>7 月</td><td>176.24 万</td><td>175.11 万</td><td style="color:#c8102e;">-1.13 万</td></tr>
+  </table>
+  <div class="chart-row">
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">销售额（万港元）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">620</text>
+        <text x="38" y="114" font-size="9" fill="#9aa0a6" text-anchor="end">460</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">300</text>
+        <polyline points="50,88 140,87 230,170 320,127" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,35 140,120 230,186 320,128" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="88" r="4" fill="#3f51b5"/><circle cx="140" cy="87" r="4" fill="#3f51b5"/><circle cx="230" cy="170" r="4" fill="#3f51b5"/><circle cx="320" cy="127" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="35" r="4" fill="#c8871a"/><circle cx="140" cy="120" r="4" fill="#c8871a"/><circle cx="230" cy="186" r="4" fill="#c8871a"/><circle cx="320" cy="128" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">客流（订单数）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">18,000</text>
+        <text x="38" y="94" font-size="9" fill="#9aa0a6" text-anchor="end">14,000</text>
+        <text x="38" y="158" font-size="9" fill="#9aa0a6" text-anchor="end">10,000</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">8,000</text>
+        <polyline points="50,92 140,122 230,174 320,139" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,36 140,128 230,184 320,135" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="92" r="4" fill="#3f51b5"/><circle cx="140" cy="122" r="4" fill="#3f51b5"/><circle cx="230" cy="174" r="4" fill="#3f51b5"/><circle cx="320" cy="139" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="36" r="4" fill="#c8871a"/><circle cx="140" cy="128" r="4" fill="#c8871a"/><circle cx="230" cy="184" r="4" fill="#c8871a"/><circle cx="320" cy="135" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:380px;">
+        <text x="14" y="18" font-size="13" font-weight="700" fill="#1f2329">毛利额（万港元）</text>
+        <line x1="45" y1="30" x2="45" y2="190" stroke="#e5e7eb"/>
+        <line x1="45" y1="190" x2="355" y2="190" stroke="#e5e7eb"/>
+        <text x="38" y="34" font-size="9" fill="#9aa0a6" text-anchor="end">280</text>
+        <text x="38" y="83" font-size="9" fill="#9aa0a6" text-anchor="end">220</text>
+        <text x="38" y="137" font-size="9" fill="#9aa0a6" text-anchor="end">160</text>
+        <text x="38" y="190" font-size="9" fill="#9aa0a6" text-anchor="end">100</text>
+        <polyline points="50,89 140,112 230,152 320,122" fill="none" stroke="#3f51b5" stroke-width="2.5"/>
+        <polyline points="50,45 140,122 230,169 320,123" fill="none" stroke="#c8871a" stroke-width="2.5"/>
+        <circle cx="50" cy="89" r="4" fill="#3f51b5"/><circle cx="140" cy="112" r="4" fill="#3f51b5"/><circle cx="230" cy="152" r="4" fill="#3f51b5"/><circle cx="320" cy="122" r="4" fill="#3f51b5"/>
+        <circle cx="50" cy="45" r="4" fill="#c8871a"/><circle cx="140" cy="122" r="4" fill="#c8871a"/><circle cx="230" cy="169" r="4" fill="#c8871a"/><circle cx="320" cy="123" r="4" fill="#c8871a"/>
+        <text x="50" y="204" font-size="10" fill="#6b7280" text-anchor="middle">4月</text>
+        <text x="140" y="204" font-size="10" fill="#6b7280" text-anchor="middle">5月</text>
+        <text x="230" y="204" font-size="10" fill="#6b7280" text-anchor="middle">6月</text>
+        <text x="320" y="204" font-size="10" fill="#6b7280" text-anchor="middle">7月</text>
+        <line x1="215" y1="10" x2="237" y2="10" stroke="#3f51b5" stroke-width="2.5"/><text x="242" y="14" font-size="10" fill="#1f2329">2025年</text>
+        <line x1="288" y1="10" x2="310" y2="10" stroke="#c8871a" stroke-width="2.5"/><text x="315" y="14" font-size="10" fill="#1f2329">2026年</text>
+      </svg>
+    </div>
+  </div>
+  <p style="font-size:12.5px; color:#6b7280; margin:4px 0;">数据来源：珠澳进境店国内旅客月度销售报表（2025 年 4–7 月 vs 2026 年 4–7 月），均基于旅行团构成的大陆旅客（国内旅客）口径。走势与珠港进境店一致：5 月起同比转负、6 月客流与销售额同步下探，7 月趋于平缓；毛利额 4 月因销售额高增长同比 +49.29 万，5 月起转负（4–7 月累计 720.18 万 → 738.18 万，+18.00 万主要靠 4 月拉动）。</p>
+
+  <p style="font-size:14px; margin:12px 0;"><b>综合客流数据与销量同比下降数据可以判断：销售额下降系旅行团进店数量下降所致——客流下降与销售额下降同步发生、趋势一致，毛利额亦随销售额同步下降（珠港 4–7 月累计同比 -113.09 万、珠澳 5 月起同比转负），两店流失的销售额与毛利额即为本次拉新的目标产出。</b></p>
+
+  <h3>3.2 拉新产出销售额与毛利额评估（按 6 月同比测算）</h3>
+  <div class="note"><b>为什么取 5→6 月数据作为评估依据</b>：从客流曲线看，2026 年 5 月、6 月客流<b>陡然下降</b>（两店 5 月同比先后转负、6 月客流同比分别 -10.5% / -7.0%），7 月起趋于平缓——<b>业绩拐点在 6 月</b>，即 6 月是旅行团进店减少造成销售流失最直接的体现月份。因此取 6 月的<b>同比销售额、毛利额降低额</b>，作为旅行团重新进店后可恢复（拉新产出）的销售额与毛利额评估依据。</div>
+  <table style="max-width:720px;">
+    <tr><th>测算口径</th><th>降低销售额</th><th>说明</th></tr>
+    <tr><td>珠港进境店 6 月同比（vs 2025 年 6 月）</td><td>-64.01 万（-18.8%）</td><td>340.01 万 → 275.99 万</td></tr>
+    <tr><td>珠澳进境店 6 月同比（vs 2025 年 6 月）</td><td>-31.91 万（-9.4%）</td><td>339.17 万 → 307.26 万</td></tr>
+    <tr><td><b>两店合计</b></td><td><b style="color:#c8102e;">约 96 万元/月</b></td><td>64.01 + 31.91 ≈ 95.92 万，作为本次拉新可恢复销售额评估（估算）</td></tr>
+    <tr><td>珠港进境店 6 月毛利额同比</td><td>-36.99 万（-27.9%）</td><td>132.47 万 → 95.48 万</td></tr>
+    <tr><td>珠澳进境店 6 月毛利额同比</td><td>-18.75 万（-13.2%）</td><td>142.37 万 → 123.62 万</td></tr>
+    <tr><td><b>两店毛利额合计</b></td><td><b style="color:#c8102e;">约 55.7 万元/月</b></td><td>36.99 + 18.75 ≈ 55.74 万，旅行团回流后可同步恢复的毛利额参考（估算）</td></tr>
+  </table>
+
+  <h3>3.3 投入产出测算</h3>
+  <p style="font-size:13px; margin:6px 0;">测算假设：通过本次全员营销，预计以 <b>1.5%</b> 的积分投入吸引 <b>10% 的客流</b>回流进店，带来 <b>20% 的销售额增长</b>（约 +116.7 万元/月，基准为两店 2026 年 6 月销售额合计 583.25 万元/月），产生约 40% 毛利率的毛利额（约 46.7 万元/月），对应积分投入约 1.75 万元/月，投入产出比约 <b>1 : 27</b>（均为估算口径）。</p>
+  <p style="font-size:13px; margin:6px 0;"><b>通过本次营销预计可增加的毛利额：约 46.7 万元/月；即使扣除 1.5% 的积分投入成本（约 1.75 万元/月），每月仍可净增毛利额约 45 万元</b>（116.7 万 × (40% − 1.5%) ≈ 44.9 万，估算口径），即以 1.5% 的毛利额投入换回约 45 万元/月的净毛利额增长。</p>
+  <div class="note">以上为<b>情景估算</b>口径（10% 客流回流 → 20% 销售额增长）；实际回流比例越高，投入产出比保持不变（约 1 : 27），月度绝对收益线性增长。若叠加烟类以外品类消费，实际产出更高。3.2 节按 6 月同比降低额评估的可恢复销售额约 96 万元/月、毛利额约 55.7 万元/月，与本情景测算（销售额约 116.7 万元/月、毛利额约 46.7 万元/月）相互印证。后续将通过拉取证件信息的订单准确数据修正评估。</div>
+</section>
+
+<section>
+  <h2>四、功能需求与界面原型</h2>
+  <h3>4.1 功能清单</h3>
+  <table>
+    <tr><th>模块</th><th>核心功能</th></tr>
+    <tr><td>推广员申请页</td><td>扫二维码进入、一键申请加入推广员（无需资料审核）</td></tr>
+    <tr><td>专属企微码</td><td>自动生成带推广员 ID 参数的企微码，支持保存与分发</td></tr>
+    <tr><td>积分主页</td><td>积分概览（可用积分/今日积分/待入账/累计）、推广服务入口、业绩入口；仅推广员可见</td></tr>
+    <tr><td>我的团员</td><td>团员列表（绑定中/已失效）、订单金额与贡献积分、手机号脱敏</td></tr>
+    <tr><td>团员订单</td><td>团员订单与每单送积分、状态筛选</td></tr>
+    <tr><td>积分明细</td><td>积分收支流水（消费送积分/退款追回/兑换使用）</td></tr>
+    <tr><td>管理后台</td><td>推广员管理、团员关系记录、积分规则配置（赠送比例/次数限制/退款冻结追回）、积分流水、数据看板</td></tr>
+  </table>
+  <h3>4.2 界面原型</h3>
+  <p>以下原型按线上免税MALL分销界面的风格与版式新设计（示例数据仅作展示）。</p>
+  <div class="proto-grid">
+
+    <figure>
+      <div class="phone">
+        <div class="ph-nav"><span class="l">‹</span><span class="t">积分主页</span><span class="r">• ◠</span></div>
+        <div class="ph-body" style="padding:0 0 7px;">
+          <div style="background:linear-gradient(180deg,#fdeaea,#f7f8fa); padding:10px 9px 4px; display:flex; justify-content:space-between; align-items:flex-start;">
+            <div><div style="font-weight:600; font-size:12px;">王推广员</div><span style="color:#c8102e; border:1px solid #c8102e; border-radius:3px; font-size:9px; padding:0 4px;">推广员</span></div>
+            <div style="text-align:center; color:#333;"><div style="width:18px; height:14px; border:1.5px solid #333; border-radius:3px; margin:0 auto 2px; display:grid; grid-template-columns:1fr 1fr; gap:1px; padding:1px;"><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span></div>企微分享码</div>
+          </div>
+          <div class="card">
+            <div class="muted">可用积分</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b style="font-size:19px;">12,800</b>
+              <span class="solid-btn">去使用</span>
+            </div>
+            <div style="display:flex; text-align:center; margin-top:8px;">
+              <div style="flex:1;"><div class="muted">今日积分</div><b>320</b></div>
+              <div style="flex:1; border-left:1px solid #f0f0f0;"><div class="muted">待入账积分</div><b>860</b></div>
+              <div style="flex:1;"><div class="muted">累计积分</div><b>12,800</b><div style="color:#bbb; font-size:8.5px;">已使用 0</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <b>推广服务</b>
+            <div style="display:flex; text-align:center; margin-top:7px;">
+              <div style="flex:1;"><div class="ico" style="background:#c8102e;">企</div>我的企微码</div>
+              <div style="flex:1;"><div class="ico" style="background:#e07b39;">享</div>分享小程序</div>
+              <div style="flex:1;"><div class="ico" style="background:#3a7bd5;">海</div>推广海报</div>
+            </div>
+          </div>
+          <div class="card">
+            <b>推广业绩</b>
+            <div style="display:flex; text-align:center; margin-top:7px;">
+              <div style="flex:1;"><div class="ico" style="background:#c8102e;">团</div>我的团员</div>
+              <div style="flex:1;"><div class="ico" style="background:#c8102e;">单</div>团员订单</div>
+              <div style="flex:1;"><div class="ico" style="background:#c8102e;">分</div>积分明细</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figcap">① 积分主页</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="ph-nav"><span class="l">‹</span><span class="t">我的团员</span><span class="r">• ◠</span></div>
+        <div class="ph-body">
+          <div style="background:#fff; border:1px solid #eee; border-radius:16px; padding:4px 9px;" class="muted">客户备注/昵称/手机号</div>
+          <div style="display:flex; text-align:center; background:#fff; margin-top:7px; padding:6px 0; border-radius:8px;">
+            <div style="flex:1; color:#c8102e; font-weight:600;">已绑定(51)</div>
+            <div style="flex:1;" class="muted">已失效(9)</div>
+          </div>
+          <div style="display:flex; text-align:center; margin:7px 0 2px; padding:0 2px;">
+            <div style="flex:1; color:#c8102e;">绑定时间 ▾</div><div style="flex:1;">订单金额</div><div style="flex:1;">贡献积分</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:5px;"><span style="width:16px;height:16px;border-radius:50%;background:#eee;display:inline-block;"></span><b>173****8877</b> <span class="muted">✎</span></div>
+              <span style="color:#c8102e;">已绑定</span>
+            </div>
+            <div style="display:flex; margin-top:6px;"><div style="flex:1;"><b>86.00</b> (4笔)<div class="muted">订单金额（元）</div></div><div style="flex:1;"><b>2,560</b><div class="muted">贡献积分</div></div></div>
+            <div style="text-align:right; margin-top:5px;"><span class="pill-btn">推荐商品</span></div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:5px;"><span style="width:16px;height:16px;border-radius:50%;background:#eee;display:inline-block;"></span><b>151****2653</b> <span class="muted">✎</span></div>
+              <span style="color:#c8102e;">已绑定</span>
+            </div>
+            <div style="display:flex; margin-top:6px;"><div style="flex:1;"><b>0.00</b> (0笔)<div class="muted">订单金额（元）</div></div><div style="flex:1;"><b>50</b><div class="muted">贡献积分（拉新）</div></div></div>
+            <div style="text-align:right; margin-top:5px;"><span class="pill-btn">推荐商品</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figcap">② 我的团员</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="ph-nav"><span class="l">‹</span><span class="t">团员订单</span><span class="r">• ◠</span></div>
+        <div class="ph-body">
+          <div style="background:#fff; border:1px solid #eee; border-radius:16px; padding:4px 9px;" class="muted">订单号，会员手机号，会员昵称，备注</div>
+          <div style="display:flex; text-align:center; background:#fff; margin-top:7px; padding:6px 0; border-radius:8px; font-size:10px;">
+            <div style="flex:1;" class="muted">待支付</div><div style="flex:1;" class="muted">待入账</div><div style="flex:1;">已入账</div><div style="flex:1;" class="muted">已取消</div><div style="flex:1; color:#c8102e; font-weight:600;">全部</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between;"><span><b>买家：</b>151****8404</span><span style="color:#c8102e;">已入账</span></div>
+            <div style="display:flex; gap:6px; margin-top:7px;">
+              <div style="width:40px; height:40px; background:linear-gradient(135deg,#e8e0d5,#cfc0a8); border-radius:5px; flex-shrink:0;"></div>
+              <div style="flex:1;"><div>完美日记云纱柔焦控油散粉 01透明色 7g</div><div class="muted">颜色:01透明色</div></div>
+              <div style="text-align:right;"><b>¥86.00</b><div class="muted">共1件</div></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; padding-top:6px; border-top:1px dashed #eee;">
+              <span class="muted">2026-09-17 20:09:19</span><span>送积分：<b style="color:#c8102e;">860</b></span>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between;"><span><b>买家：</b>183****5566</span><span class="muted">待入账</span></div>
+            <div style="display:flex; gap:6px; margin-top:7px;">
+              <div style="width:40px; height:40px; background:linear-gradient(135deg,#dce8f5,#b8cce0); border-radius:5px; flex-shrink:0;"></div>
+              <div style="flex:1;"><div>某品牌口红 小样装 1.5g</div><div class="muted">色号:02</div></div>
+              <div style="text-align:right;"><b>¥58.00</b><div class="muted">共1件</div></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; padding-top:6px; border-top:1px dashed #eee;">
+              <span class="muted">2026-09-18 11:26:03</span><span>送积分：<b style="color:#c8102e;">580</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figcap">③ 团员订单</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="ph-nav"><span class="l">‹</span><span class="t">积分明细</span><span class="r">• ◠</span></div>
+        <div class="ph-body">
+          <div class="card">
+            <div>企微拉新积分（151****2653 注册成功）</div>
+            <div style="display:flex; justify-content:space-between; margin-top:3px;"><span class="muted">2026-11-15 09:21:36</span><b style="color:#c8102e;">+50</b></div>
+          </div>
+          <div class="card">
+            <div>11月成交奖励积分</div>
+            <div style="display:flex; justify-content:space-between; margin-top:3px;"><span class="muted">2026-11-15 00:03:41</span><b style="color:#c8102e;">+1,280</b></div>
+          </div>
+          <div class="card">
+            <div>退款积分追回（183****5566）</div>
+            <div style="display:flex; justify-content:space-between; margin-top:3px;"><span class="muted">2026-10-28 14:02:11</span><b style="color:#1a9c6b;">-860</b></div>
+          </div>
+          <div class="card">
+            <div>积分兑换使用</div>
+            <div style="display:flex; justify-content:space-between; margin-top:3px;"><span class="muted">2026-10-25 10:12:37</span><b>-3,840</b></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figcap">④ 积分明细</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="ph-nav"><span class="l">‹</span><span class="t">招募海报</span><span class="r">• ◠</span></div>
+        <div class="ph-body">
+          <div style="background:linear-gradient(160deg,#fdf3d8,#f7e3b6); border-radius:10px; padding:10px 8px; text-align:center;">
+            <div style="color:#c8102e; font-weight:700; font-size:11px;">珠海免税 <span style="font-weight:400; font-size:8px;">ZHUHAI DUTY FREE</span></div>
+            <div style="display:inline-block; border:1px solid #c8102e; color:#c8102e; border-radius:9px; font-size:7.5px; padding:0 5px; margin-top:3px;">国企产线·100%正品保障</div>
+            <div style="color:#9e0c23; font-weight:700; font-size:15px; margin-top:8px;">合伙人！招募令</div>
+            <div class="muted" style="letter-spacing:2px;">- 诚邀您加盟 -</div>
+            <div style="display:flex; gap:4px; justify-content:center; margin-top:8px;">
+              <div style="width:34px; height:44px; background:linear-gradient(150deg,#f3e2b8,#d9b978); border-radius:5px;"></div>
+              <div style="width:34px; height:50px; background:linear-gradient(150deg,#f7ecd0,#e0c384); border-radius:5px;"></div>
+              <div style="width:34px; height:44px; background:linear-gradient(150deg,#f3e2b8,#d9b978); border-radius:5px;"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:9px; text-align:left;">
+              <div style="width:34px; height:34px; background:#fff; border-radius:4px; padding:2px; flex-shrink:0; display:grid; grid-template-columns:repeat(4,1fr); gap:0.5px;"><span style="background:#333;border-radius:50%;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;border-radius:50%;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;border-radius:50%;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;"></span><span style="background:#333;border-radius:50%;"></span></div>
+              <div class="muted" style="font-size:8.5px;">邀请您推广赚积分，加入珠免拉新推广员</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:9px;">
+            <div style="flex:1; text-align:center; border:1px solid #c8102e; color:#c8102e; border-radius:16px; padding:4px 0;">保存图片</div>
+            <div style="flex:1; text-align:center; background:#c8102e; color:#fff; border-radius:16px; padding:4px 0;">发给好友</div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figcap">⑤ 招募海报</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section>
+  <h2>五、开发事项</h2>
+  <table>
+    <tr><th>类别</th><th>事项</th></tr>
+    <tr><td>小程序端</td><td>推广员申请页（一键加入）、专属企微码生成（带推广员 ID 参数）、积分主页、我的团员、团员订单、积分明细、会员中心入口</td></tr>
+    <tr><td>企微侧</td><td>企微码参数对接（推广员 ID）、添加好友后推送小程序卡片（<b>与现有线下门店拉新流程一致，复用现有链路</b>）</td></tr>
+    <tr><td>石基接口</td><td>石基接口开发对接（评估 2 天）</td></tr>
+    <tr><td>管理后台</td><td>推广员管理、团员关系记录、积分规则配置（赠送比例/次数限制/退款冻结追回）、积分计算与入账台账、数据看板</td></tr>
+    <tr><td>复用能力</td><td>企微拉新链路、会员注册、推广链接、线索、下单链路、积分体系（不重复开发）</td></tr>
+    <tr><td>上线方式</td><td>1 家门店试点跑通全链路 → 推广至 3 家门店</td></tr>
+  </table>
+  <h3>开发时间评估</h3>
+  <table style="max-width:620px;">
+    <tr><th>开发项</th><th>评估工期</th></tr>
+    <tr><td>石基接口开发</td><td>2 天</td></tr>
+    <tr><td>前端开发</td><td>2 天</td></tr>
+    <tr><td>后台开发</td><td>1 天</td></tr>
+    <tr><td><b>总计</b></td><td><b style="color:#c8102e;">5 天完成</b></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>六、后续推进落地事项</h2>
+  <div class="note"><b>项目规划</b>：本方案面向<b>所有用户和门店</b>设计；当前先基于<b>大桥店旅行团客群特点</b>，在<b>大桥 3 个门店</b>推广使用，后续<b>辐射推广到横琴、青茂等门店</b>。</div>
+  <table>
+    <tr><th>序号</th><th>落地事项</th><th>内容说明</th><th>前置依赖</th></tr>
+    <tr><td>1</td><td><b>申请资源开发对接到免税MALL小程序与企微</b></td><td>申请开发资源排期；企微码叠加推广员 ID 参数、添加好友后推送小程序卡片，<b>与现有线下门店拉新流程一致，复用现有企微拉新链路与「推广链接」「线索」功能</b>，不重复开发</td><td>立项即启动</td></tr>
+    <tr><td>2</td><td><b>积分规则开发和发放</b></td><td>开发积分规则：按团员<b>交易额 1.5%</b> 赠送、每位团员限<b>前两笔</b>、退款订单积分<b>冻结追回</b>机制；积分自动计算与入账台账</td><td>事项 1 对接完成</td></tr>
+    <tr><td>3</td><td><b>积分发放：对接现有积分体系直接入账</b></td><td>推广员奖励积分自动发放至小程序现有积分账户，无需现金打款与转账环节；积分使用按现有积分规则执行</td><td>事项 2 积分规则能力就绪</td></tr>
+  </table>
+  <div class="note"><b>推进节奏</b>：事项 1（小程序与企微对接）先行 → 事项 2（积分规则与发放开发）跟进 → 事项 3（积分入账）随规则能力一并交付；1 家门店试点跑通后推广至 3 家门店。</div>
+</section>
+
+</div>
+</body>
+</html>
